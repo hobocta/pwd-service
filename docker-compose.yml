@@ -11,21 +11,9 @@ services:
       - npm_cache:/root/.npm
     environment:
       - NODE_ENV=development
-    command: >
-      sh -c "
-        echo '--- npm version ---' &&
-        npm --version &&
-        echo '--- npm outdated (до обновления) ---' &&
-        (npm outdated || true) &&
-        echo '--- npm update ---' &&
-        npm update &&
-        echo '--- npm outdated (после обновления) ---' &&
-        (npm outdated || true) &&
-        echo '--- npm audit fix ---' &&
-        (npm audit fix || true) &&
-        echo '--- Итоговые версии ---' &&
-        npm ls --depth=0
-      "
+    stdin_open: true
+    tty: true
+    command: sh
     restart: "no"
 
 volumes:
